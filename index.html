@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BPT-109 Assignment-2 | Yuvraj (1826099)</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --secondary: #0f766e;
+            --accent: #d97706;
+            --bg: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.65;
+            padding-bottom: 4rem;
+        }
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0f766e 100%);
+            color: white;
+            padding: 3rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        .header-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(6px);
+            padding: 0.35rem 1rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        header h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+        header p.subtitle {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            max-width: 750px;
+            margin: 0 auto 1.5rem;
+        }
+        .student-card {
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.85rem 2rem;
+            border-radius: 12px;
+            font-size: 1.05rem;
+        }
+        .student-card span strong {
+            color: #38bdf8;
+        }
+        nav.toc {
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            padding: 0.75rem 1rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+        nav.toc a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0.4rem 0.85rem;
+            border-radius: 6px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+        nav.toc a:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .container {
+            max-width: 1120px;
+            margin: 2rem auto;
+            padding: 0 1.25rem;
+        }
+        .syllabus-banner {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+        .syllabus-box {
+            background: white;
+            border-left: 5px solid var(--primary-light);
+            padding: 1.25rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .syllabus-box.unit4 {
+            border-left-color: var(--secondary);
+        }
+        .syllabus-box h3 {
+            font-size: 1rem;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+        .syllabus-box.unit4 h3 {
+            color: var(--secondary);
+        }
+        section.q-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            scroll-margin-top: 4.5rem;
+        }
+        .q-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            border-bottom: 2px solid var(--bg);
+            padding-bottom: 1rem;
+            margin-bottom: 1.25rem;
+        }
+        .q-num {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .bloom-tag {
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.3rem 0.8rem;
+            border-radius: 999px;
+            border: 1px solid #bfdbfe;
+        }
+        .q-prompt {
+            background: #f8fafc;
+            border-left: 4px solid #94a3b8;
+            padding: 1rem 1.25rem;
+            border-radius: 0 8px 8px 0;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 1.75rem;
+        }
+        .infographic-panel {
+            background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+        }
+        .infographic-title {
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.25rem;
+        }
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1rem;
+        }
+        .mini-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.15rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+        }
+        .mini-card h4 {
+            color: var(--primary);
+            margin-bottom: 0.4rem;
+            font-size: 1.05rem;
+        }
+        .badge-pill {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.15rem 0.55rem;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+        .bg-blue { background: #dbeafe; color: #1e40af; }
+        .bg-teal { background: #ccfbf1; color: #115e59; }
+        .bg-amber { background: #fef3c7; color: #92400e; }
+        .bg-purple { background: #f3e8ff; color: #6b21a8; }
+        .bg-rose { background: #ffe4e6; color: #9f1239; }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.94rem;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th {
+            background: var(--primary);
+            color: white;
+            text-align: left;
+            padding: 0.85rem 1rem;
+            font-weight: 600;
+        }
+        td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        tr:nth-child(even) td {
+            background: #f8fafc;
+        }
+        .bar-wrap {
+            margin: 0.65rem 0;
+        }
+        .bar-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        .bar-track {
+            background: #e2e8f0;
+            height: 12px;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .bar-fill {
+            height: 100%;
+            border-radius: 999px;
+        }
+        .verdict-box {
+            background: #ecfdf5;
+            border: 1px solid #6ee7b7;
+            border-left: 5px solid #059669;
+            padding: 1.15rem 1.4rem;
+            border-radius: 8px;
+            margin-top: 1.25rem;
+        }
+        .verdict-box h4 {
+            color: #065f46;
+            margin-bottom: 0.35rem;
+        }
+        ul.clean-list {
+            padding-left: 1.25rem;
+            margin-top: 0.5rem;
+        }
+        ul.clean-list li {
+            margin-bottom: 0.45rem;
+        }
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+        svg {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-badge">Computer Fundamentals &amp; Architecture</div>
+    <h1>BPT-109 Assignment-2</h1>
+    <p class="subtitle">Comprehensive Visual Solutions &amp; System Architecture Infographics covering Processor, Main Memory, and Storage Devices</p>
+    <div class="student-card">
+        <span><strong>Student Name:</strong> Yuvraj</span>
+        <span><strong>Roll Number:</strong> 1826099</span>
+        <span><strong>Course Code:</strong> BPT-109</span>
+    </div>
+</header>
+
+<nav class="toc">
+    <a href="#q1">Q1: CPU &amp; Memory</a>
+    <a href="#q2">Q2: Instruction Cycle</a>
+    <a href="#q3">Q3: University Storage</a>
+    <a href="#q4">Q4: Sequential vs Direct</a>
+    <a href="#q5">Q5: RAM vs ROM</a>
+    <a href="#q6">Q6: Archival Media</a>
+    <a href="#q7">Q7: CPU Clock Critique</a>
+    <a href="#q8">Q8: 60-PC Lab Design</a>
+</nav>
+
+<div class="container">
+
+    <div class="syllabus-banner">
+        <div class="syllabus-box">
+            <h3>Unit 3: Processor and Memory</h3>
+            <p>The Central Processing Unit (CPU), Control Unit, ALU, Registers, and Main Memory Hierarchy (RAM, ROM, Cache).</p>
+        </div>
+        <div class="syllabus-box unit4">
+            <h3>Unit 4: Storage Devices</h3>
+            <p>Sequential and Direct Access Devices, Magnetic Tape, Magnetic Disk, Optical Disk, and Mass Storage Systems.</p>
+        </div>
+    </div>
+
+    <!-- QUESTION 1 -->
+    <section id="q1" class="q-card">
+        <div class="q-header">
+            <span class="q-num">Question 1: Functional Components of CPU &amp; Main Memory</span>
+            <span class="bloom-tag">Remembering (Knowledge) • List &amp; Identify</span>
+        </div>
+        <div class="q-prompt">
+            List the three main functional components of the CPU and identify four types of main memory (RAM, ROM, cache memory and registers), stating one key characteristic of each.
+        </div>
+
+        <div class="infographic-panel">
+            <div class="infographic-title">Infographic 1: CPU Architecture &amp; Memory Hierarchy Pyramid</div>
+            <svg viewBox="0 0 860 310" xmlns="http://www.w3.org/2000/svg">
+                <!-- Left Side: CPU Block Diagram -->
+                <rect x="20" y="20" width="400" height="270" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+                <text x="220" y="48" text-anchor="middle" font-weight="bold" font-size="16" fill="#1e3a8a">CENTRAL PROCESSING UNIT (CPU)</text>
+                
+                <!-- Control Unit -->
+                <rect x="45" y="70" width="165" height="90" rx="10" fill="#1d4ed8"/>
+                <text x="127" y="102" text-anchor="middle" font-weight="bold" font-size="14" fill="#ffffff">1. Control Unit (CU)</text>
+                <text x="127" y="124" text-anchor="middle" font-size="11" fill="#dbeafe">Directs instruction flow</text>
+                <text x="127" y="140" text-anchor="middle" font-size="11" fill="#dbeafe">&amp; timing signals</text>
+
+                <!-- ALU -->
+                <rect x="230" y="70" width="165" height="90" rx="10" fill="#0f766e"/>
+                <text x="312" y="102" text-anchor="middle" font-weight="bold" font-size="14" fill="#ffffff">2. ALU</text>
+                <text x="312" y="124" text-anchor="middle" font-size="11" fill="#ccfbf1">Arithmetic (+, -, *, /)</text>
+                <text x="312" y="140" text-anchor="middle" font-size="11" fill="#ccfbf1">&amp; Logic (AND, OR, NOT)</text>
+
+                <!-- Registers -->
+                <rect x="45" y="180" width="350" height="85" rx="10" fill="#b45309"/>
+                <text x="220" y="210" text-anchor="middle" font-weight="bold" font-size="14" fill="#ffffff">3. Registers (Internal Storage)</text>
+                <text x="220" y="232" text-anchor="middle" font-size="11.5" fill="#fef3c7">Ultra-fast temporary flip-flop storage inside CPU (PC, IR, MAR, MDR, ACC)</text>
+                <text x="220" y="250" text-anchor="middle" font-size="11" fill="#fde68a">Sub-nanosecond access speed</text>
+
+                <!-- Right Side: Memory Pyramid -->
+                <text x="650" y="38" text-anchor="middle" font-weight="bold" font-size="15" fill="#0f172a">MEMORY SPEED vs. CAPACITY PYRAMID</text>
+                
+                <!-- Tier 1: Registers -->
+                <polygon points="650,55 585,105 715,105" fill="#b45309"/>
+                <text x="650" y="95" text-anchor="middle" font-weight="bold" font-size="11" fill="#ffffff">Registers</text>
+
+                <!-- Tier 2: Cache -->
+                <polygon points="580,110 720,110 755,160 545,160" fill="#0284c7"/>
+                <text x="650" y="140" text-anchor="middle" font-weight="bold" font-size="12" fill="#ffffff">Cache Memory (L1/L2/L3)</text>
+
+                <!-- Tier 3: RAM -->
+                <polygon points="540,165 760,165 795,215 505,215" fill="#0d9488"/>
+                <text x="650" y="195" text-anchor="middle" font-weight="bold" font-size="12" fill="#ffffff">RAM (Volatile Main Memory)</text>
+
+                <!-- Tier 4: ROM -->
+                <polygon points="500,220 800,220 835,270 465,270" fill="#475569"/>
+                <text x="650" y="250" text-anchor="middle" font-weight="bold" font-size="12" fill="#ffffff">ROM (Non-Volatile Firmware)</text>
+
+                <!-- Arrows -->
+                <line x1="455" y1="265" x2="455" y2="65" stroke="#dc2626" stroke-width="2.5"/>
+                <polygon points="455,58 450,68 460,68" fill="#dc2626"/>
+                <text x="445" y="165" text-anchor="middle" font-size="11" font-weight="bold" fill="#dc2626" transform="rotate(-90 445,165)">Faster Speed &amp; Higher Cost/Bit</text>
+            </svg>
+        </div>
+
+        <h3>A. Three Main Functional Components of the CPU</h3>
+        <div class="grid-3" style="margin-bottom: 1.5rem;">
+            <div class="mini-card">
+                <span class="badge-pill bg-blue">Component 1</span>
+                <h4>Control Unit (CU)</h4>
+                <p>Acts as the central nervous system of the computer; it fetches instructions from memory, decodes them, and generates timing and control signals to coordinate all hardware units without processing data itself.</p>
+            </div>
+            <div class="mini-card">
+                <span class="badge-pill bg-teal">Component 2</span>
+                <h4>Arithmetic Logic Unit (ALU)</h4>
+                <p>Performs all mathematical calculations (addition, subtraction, multiplication, division) and logical comparisons (AND, OR, NOT, greater than, equal to) on binary data.</p>
+            </div>
+            <div class="mini-card">
+                <span class="badge-pill bg-amber">Component 3</span>
+                <h4>Registers</h4>
+                <p>Small, high-speed storage locations built directly inside the CPU silicon to hold operands, intermediate results, memory addresses, and the currently executing instruction.</p>
+            </div>
+        </div>
+
+        <h3>B. Four Types of Main Memory &amp; Key Characteristics</h3>
+        <div class="grid-4">
+            <div class="mini-card">
+                <span class="badge-pill bg-teal">Type 1</span>
+                <h4>RAM (Random Access Memory)</h4>
+                <p><strong>Key Characteristic:</strong> <em>Volatile read/write memory</em>—it provides fast, direct access to active programs and data but loses all stored contents immediately when electrical power is switched off.</p>
+            </div>
+            <div class="mini-card">
+                <span class="badge-pill bg-purple">Type 2</span>
+                <h4>ROM (Read-Only Memory)</h4>
+                <p><strong>Key Characteristic:</strong> <em>Non-volatile permanent memory</em>—it retains essential boot firmware (BIOS/UEFI) permanently even without power and cannot be overwritten during normal program execution.</p>
+            </div>
+            <div class="mini-card">
+                <span class="badge-pill bg-blue">Type 3</span>
+                <h4>Cache Memory</h4>
+                <p><strong>Key Characteristic:</strong> <em>Ultra-fast SRAM buffer</em>—placed between the CPU and main RAM to store frequently accessed instructions/data, drastically reducing average memory access latency.</p>
+            </div>
+            <div class="mini-card">
+                <span class="badge-pill bg-amber">Type 4</span>
+                <h4>CPU Registers</h4>
+                <p><strong>Key Characteristic:</strong> <em>Fastest storage tier</em>—operates at the exact clock speed of the processor core (0–1 clock cycle latency) with very small capacity (typically 32-bit or 64-bit per register).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUESTION 2 -->
+    <section id="q2" class="q-card">
+        <div class="q-header">
+            <span class="q-num">Question 2: Fetch–Decode–Execute Instruction Cycle</span>
+            <span class="bloom-tag">Understanding (Comprehension) • Explain</span>
+        </div>
+        <div class="q-prompt">
+            Explain the fetch-decode-execute instruction cycle, detailing how the control unit, ALU and CPU registers (PC, IR, MAR, MDR, accumulator) interact with main memory while a program instruction is processed.
+        </div>
+
+        <div class="infographic-panel">
+            <div class="infographic-title">Infographic 2: End-to-End Register &amp; Bus Interaction in the Instruction Cycle</div>
+            <svg viewBox="0 0 880 330" xmlns="http://www.w3.org/2000/svg">
+                <!-- Phase 1: FETCH -->
+                <rect x="15" y="20" width="270" height="225" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+                <rect x="15" y="20" width="270" height="36" rx="10" fill="#1d4ed8"/>
+                <text x="150" y="43" text-anchor="middle" font-weight="bold" font-size="14" fill="#ffffff">PHASE 1: FETCH</text>
+                
+                <rect x="35" y="70" width="230" height="34" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+                <text x="150" y="92" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">1. PC &rarr; MAR (Address Bus)</text>
+
+                <rect x="35" y="114" width="230" height="34" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+                <text x="150" y="136" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">2. CU sends READ to Main Memory</text>
+
+                <rect x="35" y="158" width="230" height="34" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+                <text x="150" y="180" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">3. Memory[MAR] &rarr; MDR &rarr; IR</text>
+
+                <rect x="35" y="202" width="230" height="30" rx="6" fill="#dbeafe"/>
+                <text x="150" y="222" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e40af">4. PC increments (PC = PC + 1)</text>
+
+                <!-- Arrow 1->2 -->
+                <line x1="288" y1="132" x2="305" y2="132" stroke="#1e293b" stroke-width="3"/>
+                <polygon points="308,132 300,127 300,137" fill="#1e293b"/>
+
+                <!-- Phase 2: DECODE -->
+                <rect x="310" y="20" width="260" height="225" rx="12" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+                <rect x="310" y="20" width="260" height="36" rx="10" fill="#0f766e"/>
+                <text x="440" y="43" text-anchor="middle" font-weight="bold" font-size="14" fill="#ffffff">PHASE 2: DECODE</text>
+
+                <rect x="330" y="75" width="220" height="45" rx="6" fill="#ffffff" stroke="#5eead4"/>
+                <text x="440" y="95" text-anchor="middle" font-size="12" font-weight="bold" fill="#115e59">1. IR sends Opcode to CU</text>
+                <text x="440" y="111" text-anchor="middle" font-size="11" fill="#475569">Instruction Decoder interprets bits</text>
+
+                <rect x="330" y="135" width="220" height="45" rx="6" fill="#ffffff" stroke="#5eead4"/>
+                <text x="440" y="155" text-anchor="middle" font-size="12" font-weight="bold" fill="#115e59">2. Operand Address &rarr; MAR</text>
+                <text x="440" y="171" text-anchor="middle" font-size="11" fill="#475569">Identifies required data location</text>
+
+                <rect x="330" y="192" width="220" height="38" rx="6" fill="#ccfbf1"/>
+                <text x="440" y="215" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#115e59">3. CU prepares ALU control lines</text>
+
+                <!-- Arrow 2->3 -->
+                <line x1="573" y1="132" x2="590" y2="132" stroke="#1e293b" stroke-width="3"/>
+                <polygon points="593,132 585,127 585,137" fill="#1e293b"/>
+
+                <!-- Phase 3: EXECUTE -->
+                <rect x="595" y="20" width="270" height="225" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+                <rect x="595" y="20" width="270" height="36" rx="10" fill="#b45309"/>
+                <text x="730" y="43" text-anchor="middle" font-weight="bold" font-size="14" fill="#ffffff">PHASE 3: EXECUTE</text>
+
+                <rect x="615" y="70" width="230" height="36" rx="6" fill="#ffffff" stroke="#fcd34d"/>
+                <text x="730" y="92" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">1. Operand fetched: Mem &rarr; MDR</text>
+
+                <rect x="615" y="116" width="230" height="42" rx="6" fill="#ffffff" stroke="#fcd34d"/>
+                <text x="730" y="135" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">2. ALU computes (ACC &amp; MDR)</text>
+                <text x="730" y="150" text-anchor="middle" font-size="11" fill="#475569">Executes ADD, SUB, LOAD, etc.</text>
+
+                <rect x="615" y="168" width="230" height="34" rx="6" fill="#ffffff" stroke="#fcd34d"/>
+                <text x="730" y="189" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">3. Result stored in Accumulator</text>
+
+                <rect x="615" y="210" width="230" height="26" rx="6" fill="#fef3c7"/>
+                <text x="730" y="227" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">4. Loop repeats for next PC</text>
+
+                <!-- Feedback Loop Bar -->
+                <path d="M 730 245 L 730 290 L 150 290 L 150 248" fill="none" stroke="#475569" stroke-width="2.5" stroke-dasharray="6,4"/>
+                <polygon points="150,245 145,254 155,254" fill="#475569"/>
+                <rect x="310" y="276" width="260" height="26" rx="13" fill="#1e293b"/>
+                <text x="440" y="293" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#ffffff">CONTINUOUS MACHINE CYCLE LOOP</text>
+            </svg>
+        </div>
+
+        <p>The <strong>Instruction Cycle</strong> (also known as the Fetch–Decode–Execute cycle) is the fundamental operational loop by which a CPU retrieves program instructions from main memory and carries them out. Below is the exact step-by-step interaction among the hardware units and registers:</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 18%;">Stage</th>
+                    <th style="width: 28%;">Active Components</th>
+                    <th style="width: 54%;">Step-by-Step Register &amp; Bus Operations</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. Fetch</strong></td>
+                    <td>PC, MAR, Main Memory, MDR, IR, Control Unit</td>
+                    <td>
+                        • The <strong>Program Counter (PC)</strong> holds the memory address of the next instruction and copies it into the <strong>Memory Address Register (MAR)</strong>.<br>
+                        • The <strong>Control Unit (CU)</strong> places this address onto the <em>Address Bus</em> and asserts a <em>Memory Read</em> signal on the Control Bus.<br>
+                        • Main memory outputs the binary instruction onto the <em>Data Bus</em> into the <strong>Memory Data Register (MDR)</strong>.<br>
+                        • The instruction is transferred from MDR into the <strong>Instruction Register (IR)</strong>, and the <strong>PC</strong> increments to point to the subsequent instruction.
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>2. Decode</strong></td>
+                    <td>IR, Control Unit (Instruction Decoder), MAR</td>
+                    <td>
+                        • The <strong>CU</strong> inspects the opcode (operation code) bits stored in the <strong>IR</strong>.<br>
+                        • The decoder circuitry translates the binary opcode into specific internal control signals (e.g., selecting an ALU addition circuit or a memory store operation).<br>
+                        • If the instruction references a memory operand, its address portion is loaded from the IR into the <strong>MAR</strong>.
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>3. Execute</strong></td>
+                    <td>ALU, Accumulator (ACC), MDR, MAR, CU</td>
+                    <td>
+                        • For data-processing instructions (e.g., <code>ADD X</code>), the operand at address <code>X</code> is fetched from main memory into the <strong>MDR</strong>.<br>
+                        • The <strong>CU</strong> directs the <strong>ALU</strong> to take the existing value in the <strong>Accumulator (ACC)</strong> and the operand in the <strong>MDR</strong>, perform the arithmetic/logic operation, and write the output back into the <strong>Accumulator</strong>.<br>
+                        • For store instructions (e.g., <code>STORE Y</code>), the Accumulator sends its result to the <strong>MDR</strong>, and the CU writes it to main memory at the address held in the <strong>MAR</strong>.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- QUESTION 3 -->
+    <section id="q3" class="q-card">
+        <div class="q-header">
+            <span class="q-num">Question 3: University Computer Centre Storage Deployment</span>
+            <span class="bloom-tag">Applying (Application) • Demonstrate</span>
+        </div>
+        <div class="q-prompt">
+            Demonstrate how magnetic disks (hard disk drives) and magnetic tape can be deployed in a university computer centre to store live student records and to take periodic backups of the same data.
+        </div>
+
+        <div class="infographic-panel">
+            <div class="infographic-title">Infographic 3: Two-Tier University Data Architecture (Live Operations vs. Automated Backup)</div>
+            <svg viewBox="0 0 860 270" xmlns="http://www.w3.org/2000/svg">
+                <!-- Users -->
+                <rect x="20" y="65" width="165" height="140" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+                <text x="102" y="95" text-anchor="middle" font-weight="bold" font-size="13" fill="#0f172a">UNIVERSITY PORTALS</text>
+                <text x="102" y="122" text-anchor="middle" font-size="11.5" fill="#334155">&bull; Admissions Office</text>
+                <text x="102" y="142" text-anchor="middle" font-size="11.5" fill="#334155">&bull; Exam &amp; Grade Cell</text>
+                <text x="102" y="162" text-anchor="middle" font-size="11.5" fill="#334155">&bull; Fee &amp; Library Desk</text>
+                <text x="102" y="185" text-anchor="middle" font-size="11" font-weight="bold" fill="#2563eb">Real-time Queries</text>
+
+                <!-- Arrow Users <-> HDD -->
+                <line x1="190" y1="135" x2="255" y2="135" stroke="#2563eb" stroke-width="3"/>
+                <polygon points="258,135 249,130 249,140" fill="#2563eb"/>
+                <polygon points="187,135 196,130 196,140" fill="#2563eb"/>
+                <text x="222" y="122" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1d4ed8">ms Access</text>
+
+                <!-- Tier 1: HDD RAID -->
+                <rect x="262" y="35" width="265" height="200" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/>
+                <rect x="262" y="35" width="265" height="36" rx="10" fill="#1d4ed8"/>
+                <text x="394" y="58" text-anchor="middle" font-weight="bold" font-size="13" fill="#ffffff">TIER 1: MAGNETIC DISKS (HDD)</text>
+                <text x="394" y="92" text-anchor="middle" font-weight="bold" font-size="12.5" fill="#1e3a8a">Online Live Database Server</text>
+                <text x="394" y="114" text-anchor="middle" font-size="11.5" fill="#334155">&bull; Direct (Random) Access via R/W heads</text>
+                <text x="394" y="134" text-anchor="middle" font-size="11.5" fill="#334155">&bull; Configured in RAID-10 / RAID-5 array</text>
+                <text x="394" y="154" text-anchor="middle" font-size="11.5" fill="#334155">&bull; Instant INSERT / UPDATE of grades</text>
+                <rect x="282" y="175" width="225" height="42" rx="6" fill="#dbeafe"/>
+                <text x="394" y="194" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e40af">24&times;7 Active Student Information System</text>
+                <text x="394" y="209" text-anchor="middle" font-size="10.5" fill="#1e40af">(Roll Nos, Attendance, Results, Ledgers)</text>
+
+                <!-- Arrow HDD -> Tape -->
+                <line x1="532" y1="135" x2="592" y2="135" stroke="#0f766e" stroke-width="3" stroke-dasharray="5,3"/>
+                <polygon points="596,135 587,130 587,140" fill="#0f766e"/>
+                <text x="564" y="115" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f766e">Nightly /</text>
+                <text x="564" y="127" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f766e">Weekly Dump</text>
+
+                <!-- Tier 2: Magnetic Tape -->
+                <rect x="600" y="35" width="245" height="200" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.5"/>
+                <rect x="600" y="35" width="245" height="36" rx="10" fill="#0f766e"/>
+                <text x="722" y="58" text-anchor="middle" font-weight="bold" font-size="13" fill="#ffffff">TIER 2: MAGNETIC TAPE (LTO)</text>
+                <text x="722" y="92" text-anchor="middle" font-weight="bold" font-size="12.5" fill="#115e59">Offline Periodic Backup Vault</text>
+                <text x="722" y="114" text-anchor="middle" font-size="11.5" fill="#334155">&bull; Sequential high-speed streaming</text>
+                <text x="722" y="134" text-anchor="middle" font-size="11.5" fill="#334155">&bull; Grandfather-Father-Son rotation</text>
+                <text x="722" y="154" text-anchor="middle" font-size="11.5" fill="#334155">&bull; Air-gapped (Ransomware-proof)</text>
+                <rect x="618" y="175" width="210" height="42" rx="6" fill="#ccfbf1"/>
+                <text x="722" y="194" text-anchor="middle" font-size="11" font-weight="bold" fill="#115e59">Disaster Recovery &amp; Alumni Archive</text>
+                <text x="722" y="209" text-anchor="middle" font-size="10.5" fill="#115e59">(Stored in Fireproof Off-site Vault)</text>
+            </svg>
+        </div>
+
+        <div class="grid-2">
+            <div class="mini-card">
+                <span class="badge-pill bg-blue">Live Operations Layer</span>
+                <h4>1. Deployment of Magnetic Disks (HDDs) for Live Student Records</h4>
+                <ul class="clean-list">
+                    <li><strong>Direct Access Capability:</strong> Because magnetic disks position read/write heads directly over specific tracks and sectors in milliseconds, the university's Student Information System (SIS) can instantly look up or update any individual student's record (e.g., Roll No. 1826099) without scanning unrelated records.</li>
+                    <li><strong>RAID Enterprise Array:</strong> Multiple enterprise SATA/SAS HDDs are grouped in a <strong>RAID-5 or RAID-10</strong> array on the central database server. This supports concurrent read/write transactions from admissions, examination cells, fee counters, and student portals while protecting against single-drive mechanical failure.</li>
+                </ul>
+            </div>
+            <div class="mini-card">
+                <span class="badge-pill bg-teal">Backup &amp; Disaster Recovery Layer</span>
+                <h4>2. Deployment of Magnetic Tape for Periodic Backups</h4>
+                <ul class="clean-list">
+                    <li><strong>Scheduled Sequential Streaming:</strong> During off-peak midnight hours, backup software streams the entire student database sequentially onto <strong>LTO (Linear Tape-Open) cartridges</strong> at sustained speeds exceeding 300 MB/s.</li>
+                    <li><strong>GFS Rotation &amp; Air-Gap Security:</strong> The centre follows a <em>Grandfather-Father-Son (GFS)</em> rotation (daily incremental, weekly full, monthly archival). Ejected cartridges are stored off-site in a climate-controlled vault, providing complete physical <strong>air-gap protection</strong> against cyberattacks, ransomware, or server room fire.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUESTION 4 -->
+    <section id="q4" class="q-card">
+        <div class="q-header">
+            <span class="q-num">Question 4: Sequential Access vs. Direct Access Storage Devices</span>
+            <span class="bloom-tag">Analyzing (Analysis) • Distinguish</span>
+        </div>
+        <div class="q-prompt">
+            Distinguish between sequential access devices (e.g., magnetic tape) and direct access devices (e.g., magnetic disk, optical disk) in terms of data retrieval method, access time, typical applications and cost per unit of storage.
+        </div>
+
+        <div class="infographic-panel">
+            <div class="infographic-title">Infographic 4: Visual Mechanics of Sequential vs. Direct Access</div>
+            <svg viewBox="0 0 860 210" xmlns="http://www.w3.org/2000/svg">
+                <!-- Left: Sequential -->
+                <rect x="20" y="15" width="400" height="180" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+                <text x="220" y="42" text-anchor="middle" font-weight="bold" font-size="14" fill="#92400e">SEQUENTIAL ACCESS (Magnetic Tape)</text>
+                
+                <!-- Tape Blocks -->
+                <rect x="40" y="65" width="55" height="45" rx="4" fill="#fde68a" stroke="#b45309"/>
+                <text x="67" y="92" text-anchor="middle" font-size="11" font-weight="bold" fill="#78350f">Rec 1</text>
+                
+                <rect x="105" y="65" width="55" height="45" rx="4" fill="#fde68a" stroke="#b45309"/>
+                <text x="132" y="92" text-anchor="middle" font-size="11" font-weight="bold" fill="#78350f">Rec 2</text>
+
+                <rect x="170" y="65" width="55" height="45" rx="4" fill="#fde68a" stroke="#b45309"/>
+                <text x="197" y="92" text-anchor="middle" font-size="11" font-weight="bold" fill="#78350f">Rec 3</text>
+
+                <rect x="235" y="65" width="55" height="45" rx="4" fill="#fde68a" stroke="#b45309"/>
+                <text x="262" y="92" text-anchor="middle" font-size="11" font-weight="bold" fill="#78350f">Rec 4</text>
+
+                <rect x="300" y="65" width="65" height="45" rx="4" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+                <text x="332" y="92" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">TARGET</text>
+
+                <!-- Arrow across all -->
+                <line x1="45" y1="128" x2="330" y2="128" stroke="#dc2626" stroke-width="2.5"/>
+                <polygon points="335,128 326,123 326,133" fill="#dc2626"/>
+                <text x="220" y="150" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#991b1b">Must physically wind past Rec 1 &rarr; 4 (Seconds to Minutes)</text>
+                <text x="220" y="172" text-anchor="middle" font-size="11" fill="#78350f">Lowest Cost/GB (~$0.005/GB) | Ideal for Bulk Backups</text>
+
+                <!-- Right: Direct Access -->
+                <rect x="440" y="15" width="400" height="180" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+                <text x="640" y="42" text-anchor="middle" font-weight="bold" font-size="14" fill="#1e3a8a">DIRECT ACCESS (Magnetic &amp; Optical Disk)</text>
+
+                <!-- Platter Concentric Circles -->
+                <circle cx="545" cy="118" r="56" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+                <circle cx="545" cy="118" r="38" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+                <circle cx="545" cy="118" r="16" fill="#1d4ed8"/>
+                <!-- Target Sector -->
+                <circle cx="578" cy="95" r="8" fill="#dc2626"/>
+                <!-- Actuator Arm -->
+                <line x1="625" y1="70" x2="582" y2="92" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="625" cy="70" r="6" fill="#0f172a"/>
+
+                <text x="725" y="95" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e3a8a">Direct Seek to Track/Sector</text>
+                <text x="725" y="116" text-anchor="middle" font-size="11" fill="#334155">Bypasses intermediate data</text>
+                <text x="725" y="138" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f766e">Access Time: 4–12 ms (HDD)</text>
+                <text x="725" y="162" text-anchor="middle" font-size="11" fill="#334155">Moderate Cost/GB (~$0.02/GB)</text>
+            </svg>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 22%;">Comparison Criterion</th>
+                    <th style="width: 39%;">Sequential Access Devices<br><small>(e.g., Magnetic Tape / LTO Cartridges)</small></th>
+                    <th style="width: 39%;">Direct Access Devices<br><small>(e.g., Magnetic Hard Disk, Optical CD/DVD/Blu-ray)</small></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Data Retrieval Method</strong></td>
+                    <td>Linear traversal: The tape medium must physically wind past all preceding blocks in strict chronological order until the read/write head reaches the desired record.</td>
+                    <td>Addressable positioning: Each track and sector has a unique physical address; the read/write head (or laser lens) moves directly to the target location without reading intermediate records.</td>
+                </tr>
+                <tr>
+                    <td><strong>Access Time</strong></td>
+                    <td><strong>Very Slow (Seconds to Minutes):</strong> High latency when locating arbitrary files because rewinding or fast-forwarding hundreds of meters of tape is required.</td>
+                    <td><strong>Very Fast (Milliseconds):</strong> Magnetic HDDs take <em>4–12 ms</em> (seek + rotational latency); optical discs take <em>80–150 ms</em>—orders of magnitude faster than tape.</td>
+                </tr>
+                <tr>
+                    <td><strong>Typical Applications</strong></td>
+                    <td>Scheduled full-system backups, long-term regulatory/institutional archiving, disaster recovery vaults, and massive scientific dataset dumps.</td>
+                    <td>Operating systems, live transactional databases, everyday file storage, software distribution, and multimedia playback (Blu-ray/DVD).</td>
+                </tr>
+                <tr>
+                    <td><strong>Cost per Unit of Storage</strong></td>
+                    <td><strong>Lowest Cost per GB:</strong> Removable tape cartridges contain no internal motors or electronics, making bulk terabyte storage highly economical (~$0.005–$0.01/GB).</td>
+                    <td><strong>Moderate Cost per GB:</strong> Higher than tape due to precision spindle motors, actuator arms, and sealed enclosures (~$0.015–$0.03/GB for HDD; ~$0.03–$0.05/GB for Blu-ray).</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- QUESTION 5 -->
+    <section id="q5" class="q-card">
+        <div class="q-header">
+            <span class="q-num">Question 5: RAM (SRAM &amp; DRAM) vs. ROM (PROM, EPROM &amp; EEPROM)</span>
+            <span class="bloom-tag">Analyzing (Analysis) • Compare</span>
+        </div>
+        <div class="q-prompt">
+            Compare RAM (SRAM and DRAM) with ROM (PROM, EPROM and EEPROM) in terms of volatility, speed, cost, read/write capability and their respective roles during system boot-up and program execution.
+        </div>
+
+        <div class="infographic-panel">
+            <div class="infographic-title">Infographic 5: Boot-Up &amp; Runtime Lifecycle — How ROM Hands Over Control to RAM</div>
+            <svg viewBox="0 0 860 190" xmlns="http://www.w3.org/2000/svg">
+                <!-- Step 1 -->
+                <rect x="15" y="30" width="185" height="125" rx="10" fill="#475569"/>
+                <text x="107" y="58" text-anchor="middle" font-weight="bold" font-size="13" fill="#ffffff">1. POWER ON (ROM)</text>
+                <text x="107" y="80" text-anchor="middle" font-size="11" fill="#e2e8f0">CPU jumps to Reset Vector</text>
+                <text x="107" y="98" text-anchor="middle" font-size="11" fill="#e2e8f0">in Non-Volatile EEPROM/</text>
+                <text x="107" y="114" text-anchor="middle" font-size="11" fill="#e2e8f0">Flash BIOS/UEFI firmware.</text>
+                <text x="107" y="138" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fde047">Retains code without power</text>
+
+                <line x1="205" y1="92" x2="225" y2="92" stroke="#0f172a" stroke-width="2.5"/>
+                <polygon points="228,92 220,87 220,97" fill="#0f172a"/>
+
+                <!-- Step 2 -->
+                <rect x="230" y="30" width="185" height="125" rx="10" fill="#0f766e"/>
+                <text x="322" y="58" text-anchor="middle" font-weight="bold" font-size="13" fill="#ffffff">2. POST &amp; BOOTLOADER</text>
+                <text x="322" y="80" text-anchor="middle" font-size="11" fill="#ccfbf1">ROM executes Power-On</text>
+                <text x="322" y="98" text-anchor="middle" font-size="11" fill="#ccfbf1">Self-Test (POST), verifies</text>
+                <text x="322" y="114" text-anchor="middle" font-size="11" fill="#ccfbf1">RAM &amp; loads OS kernel</text>
+                <text x="322" y="138" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fde047">Storage &rarr; DRAM Transfer</text>
+
+                <line x1="420" y1="92" x2="440" y2="92" stroke="#0f172a" stroke-width="2.5"/>
+                <polygon points="443,92 435,87 435,97" fill="#0f172a"/>
+
+                <!-- Step 3 -->
+                <rect x="445" y="30" width="195" height="125" rx="10" fill="#1d4ed8"/>
+                <text x="542" y="58" text-anchor="middle" font-weight="bold" font-size="13" fill="#ffffff">3. EXECUTION (DRAM)</text>
+                <text x="542" y="80" text-anchor="middle" font-size="11" fill="#dbeafe">OS &amp; active applications</text>
+                <text x="542" y="98" text-anchor="middle" font-size="11" fill="#dbeafe">reside in high-capacity</text>
+                <text x="542" y="114" text-anchor="middle" font-size="11" fill="#dbeafe">DRAM for fast R/W access.</text>
+                <text x="542" y="138" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fde047">Requires periodic refresh</text>
+
+                <line x1="645" y1="92" x2="665" y2="92" stroke="#0f172a" stroke-width="2.5"/>
+                <polygon points="668,92 660,87 660,97" fill="#0f172a"/>
+
+                <!-- Step 4 -->
+                <rect x="670" y="30" width="175" height="125" rx="10" fill="#b45309"/>
+                <text x="757" y="58" text-anchor="middle" font-weight="bold" font-size="13" fill="#ffffff">4. HOT DATA (SRAM)</text>
+                <text x="757" y="80" text-anchor="middle" font-size="11" fill="#fef3c7">Frequently used code</text>
+                <text x="757" y="98" text-anchor="middle" font-size="11" fill="#fef3c7">cached in ultra-fast</text>
+                <text x="757" y="114" text-anchor="middle" font-size="11" fill="#fef3c7">SRAM (L1/L2/L3 Cache).</text>
+                <text x="757" y="138" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fde047">Zero refresh; nanosecond</text>
+            </svg>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 17%;">Memory Type</th>
+                    <th style="width: 14%;">Volatility</th>
+                    <th style="width: 15%;">Speed</th>
+                    <th style="width: 14%;">Cost / Bit</th>
+                    <th style="width: 18%;">Read / Write Capability</th>
+                    <th style="width: 22%;">Role in Boot-Up &amp; Execution</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>SRAM</strong><br><small>(Static RAM)</small></td>
+                    <td><strong>Volatile</strong><br>(Loses data on power loss)</td>
+                    <td><strong>Fastest</strong><br>(~0.5–2 ns; uses 6-transistor flip-flops)</td>
+                    <td><strong>Very High</strong><br>(Low density per chip)</td>
+                    <td>Full high-speed symmetrical Read &amp; Write; no refresh cycles needed.</td>
+                    <td>Serves as CPU <strong>L1/L2/L3 Cache</strong> during program execution to feed instructions/data to the core without stalls.</td>
+                </tr>
+                <tr>
+                    <td><strong>DRAM</strong><br><small>(Dynamic RAM)</small></td>
+                    <td><strong>Volatile</strong><br>(Loses data on power loss)</td>
+                    <td><strong>Fast</strong><br>(~10–50 ns; 1 transistor + 1 capacitor)</td>
+                    <td><strong>Low / Moderate</strong><br>(High density: 8–64 GB modules)</td>
+                    <td>Full symmetrical Read &amp; Write; requires electrical refreshing every few milliseconds.</td>
+                    <td>Serves as <strong>Main System Memory</strong>; receives the OS kernel during boot and holds active programs, variables, and open files at runtime.</td>
+                </tr>
+                <tr>
+                    <td><strong>PROM</strong><br><small>(Programmable ROM)</small></td>
+                    <td><strong>Non-Volatile</strong><br>(Permanent retention)</td>
+                    <td><strong>Moderate</strong><br>(Slower than RAM; ~50–100 ns)</td>
+                    <td><strong>Low</strong></td>
+                    <td><strong>Write-Once, Read-Many (WORM):</strong> Blown via fusible links using a PROM programmer; cannot be erased.</td>
+                    <td>Stores permanent low-level hardware constants, lookup tables, or fixed device boot instructions that never require field updates.</td>
+                </tr>
+                <tr>
+                    <td><strong>EPROM</strong><br><small>(Erasable PROM)</small></td>
+                    <td><strong>Non-Volatile</strong><br>(Permanent retention)</td>
+                    <td><strong>Moderate</strong><br>(~50–100 ns read)</td>
+                    <td><strong>Moderate</strong><br>(Quartz window adds cost)</td>
+                    <td>Read-only in-circuit; entire chip can be erased off-board via <strong>Ultraviolet (UV) light</strong> and reprogrammed.</td>
+                    <td>Used in legacy systems and hardware prototyping to store early BIOS firmware where occasional chip-level firmware replacement was needed.</td>
+                </tr>
+                <tr>
+                    <td><strong>EEPROM</strong><br><small>(Electrically Erasable PROM)</small></td>
+                    <td><strong>Non-Volatile</strong><br>(Permanent retention)</td>
+                    <td><strong>Fast Read / Slow Write</strong><br>(ms-level write)</td>
+                    <td><strong>Moderate</strong></td>
+                    <td><strong>Electrically erasable byte-by-byte</strong> in-circuit without removing the chip from the motherboard.</td>
+                    <td>Stores modern <strong>BIOS/UEFI boot firmware</strong> and CMOS hardware settings; initiates POST on power-on and bootstraps the OS into DRAM.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- QUESTION 6 -->
+    <section id="q6" class="q-card">
+        <div class="q-header">
+            <span class="q-num">Question 6: Evaluation of Long-Term Institutional Archival Media</span>
+            <span class="bloom-tag">Evaluating (Evaluation) • Assess &amp; Justify</span>
+        </div>
+        <div class="q-prompt">
+            Assess whether a magnetic tape library, a hard-disk-based mass storage array (RAID/NAS) or optical discs (CD/DVD/Blu-ray) is the most suitable medium for long-term archiving of institutional records, justifying your selection based on storage capacity, cost per GB, durability and data retrieval time.
+        </div>
+
+        <div class="infographic-panel">
+            <div class="infographic-title">Infographic 6: Multi-Criteria Archival Scorecard (Institutional Cold Storage)</div>
+            <div class="grid-3">
+                <div class="mini-card" style="border-top: 4px solid #059669;">
+                    <h4>1. Magnetic Tape Library (LTO-9)</h4>
+                    <div class="bar-wrap">
+                        <div class="bar-label"><span>Storage Capacity (18TB–PB)</span><span>98%</span></div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 98%; background: #059669;"></div></div>
+                    </div>
+                    <div class="bar-wrap">
+                        <div class="bar-label"><span>Cost Efficiency ($/GB)</span><span>96%</span></div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 96%; background: #059669;"></div></div>
+                    </div>
+                    <div class="bar-wrap">
+                        <div class="bar-label"><span>Shelf Durability (15–30 Yrs)</span><span>90%</span></div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 90%; background: #059669;"></div></div>
+                    </div>
+                    <div class="bar-wrap">
+                        <div class="bar-label"><span>Retrieval Speed (Sequential)</span><span>35%</span></div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 35%; background: #d97706;"></div></div>
+                    </div>
+                </div>
+
+                <div class="mini-card" style="border-top: 4px solid #2563eb;">
+                    <h4>2. HDD RAID / NAS Array</h4>
+                    <div class="bar-wrap">
+                        <div class="bar-label"><span>Storage Capacity (10s–100s TB)</span><span>85%</span></div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 85%; background: #2563eb;"></div></div>
+                    </div>
+                    <div class="bar-wrap">
+                        <div class="bar-label"><span>Cost Efficiency (+Power/Cooling)</span><span>60%</span></div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 60%; background: #2563eb;"></div></div>
+                    </div>
+                    <div class="bar-wrap">
+                        <div class="bar-label"><span>Long-Term Durability (5–7 Yrs)</span><span>45%</span></div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 45%; background: #dc2626;"></div></div>
+                    </div>
+                    <div class="bar-wrap">
+                        <div class="bar-label"><span>Retrieval Speed (Instant ms)</span><span>98%</span></div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 98%; background: #2563eb;"></div></div>
+                    </div>
+                </div>
+
+                <div class="mini-card" style="border-top: 4px solid #64748b;">
+                    <h4>3. Optical Discs (CD/DVD/Blu-ray)</h4>
+                    <div class="bar-wrap">
+                        <div class="bar-label"><span>Storage Capacity (700MB–100GB)</span><span>20%</span></div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 20%; background: #dc2626;"></div></div>
+                    </div>
+                    <div class="bar-wrap">
+                        <div class="bar-label"><span>Cost Efficiency (High Labor)</span><span>45%</span></div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 45%; background: #d97706;"></div></div>
+                    </div>
+                    <div class="bar-wrap">
+                        <div class="bar-label"><span>Shelf Durability (20–50 Yrs M-Disc)</span><span>88%</span></div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 88%; background: #059669;"></div></div>
+                    </div>
+                    <div class="bar-wrap">
+                        <div class="bar-label"><span>Retrieval Speed (Manual Swap)</span><span>40%</span></div>
+                        <div class="bar-track"><div class="bar-fill" style="width: 40%; background: #d97706;"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Evaluation Criterion</th>
+                    <th>Magnetic Tape Library (LTO)</th>
+                    <th>HDD RAID / NAS Array</th>
+                    <th>Optical Discs (CD/DVD/Blu-ray)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Storage Capacity</strong></td>
+                    <td><strong>Highest:</strong> Single LTO-9 cartridges hold 18 TB native (45 TB compressed); automated robotic libraries scale effortlessly to multiple Petabytes.</td>
+                    <td><strong>High:</strong> Scales to hundreds of terabytes, but requires expanding chassis bays, RAID controllers, and continuous power.</td>
+                    <td><strong>Lowest:</strong> Limited to 700 MB (CD), 4.7 GB (DVD), or 25–100 GB (Blu-ray), requiring thousands of discs for institutional datasets.</td>
+                </tr>
+                <tr>
+                    <td><strong>Cost per GB</strong></td>
+                    <td><strong>Lowest Total Cost of Ownership:</strong> ~$0.005/GB for media, plus zero idle electricity or cooling cost once cartridges are shelved.</td>
+                    <td><strong>Highest Operational Cost:</strong> ~$0.02/GB hardware cost compounded by 24&times;7 electricity, air conditioning, and drive replacements every 5 years.</td>
+                    <td><strong>Moderate Media / High Labor Cost:</strong> ~$0.03–$0.05/GB plus heavy administrative overhead for burning, labeling, and indexing discs.</td>
+                </tr>
+                <tr>
+                    <td><strong>Durability &amp; Longevity</strong></td>
+                    <td><strong>15 to 30 Years:</strong> Rated for decades in climate-controlled vaults; immune to online ransomware and power surges when offline.</td>
+                    <td><strong>5 to 7 Years:</strong> Mechanical bearings, spindle motors, and lubricants degrade over time; vulnerable to bit-rot, power surges, and malware.</td>
+                    <td><strong>10 to 50 Years:</strong> Immune to magnetic fields, though standard organic dyes degrade unless specialized archival Blu-ray (M-DISC) is purchased.</td>
+                </tr>
+                <tr>
+                    <td><strong>Data Retrieval Time</strong></td>
+                    <td><strong>Slow (Seconds to Minutes):</strong> Robotic arm loads cartridge and winds sequentially to target block—acceptable for infrequent archival audits.</td>
+                    <td><strong>Instantaneous (Milliseconds):</strong> Always online with direct random access—ideal for active files, but unnecessary for cold archives.</td>
+                    <td><strong>Slow (Seconds + Manual Load):</strong> Moderate laser seek speed (~100 ms), bottlenecked by physically locating and inserting individual discs.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="verdict-box">
+            <h4>Final Justification &amp; Selection: Magnetic Tape Library</h4>
+            <p>A <strong>Magnetic Tape Library (LTO)</strong> is the most suitable medium for long-term archiving of institutional records. Archival records (such as historical student transcripts, financial ledgers, and compliance files) are <em>written once and rarely retrieved</em>, meaning the slower sequential retrieval time (seconds to minutes) is an acceptable trade-off. In return, magnetic tape delivers unmatched multi-terabyte capacity per cartridge, the lowest cost per GB with zero idle energy consumption, a 15–30 year shelf lifespan, and physical air-gap immunity against cyberattacks—outperforming continuously powered HDD arrays and low-capacity optical discs.</p>
+        </div>
+    </section>
+
+    <!-- QUESTION 7 -->
+    <section id="q7" class="q-card">
+        <div class="q-header">
+            <span class="q-num">Question 7: Critique of CPU Clock Speed vs. Holistic Architecture</span>
+            <span class="bloom-tag">Evaluating (Evaluation) • Critique</span>
+        </div>
+        <div class="q-prompt">
+            Critique the statement that "increasing the CPU clock speed alone is the best way to improve computer performance", by considering the roles of cache memory size, word length, number of cores and main memory capacity.
+        </div>
+
+        <div class="infographic-panel">
+            <div class="infographic-title">Infographic 7: The "Clock-Speed-Only" Bottleneck vs. Balanced 5-Pillar Performance</div>
+            <svg viewBox="0 0 860 220" xmlns="http://www.w3.org/2000/svg">
+                <!-- Left: Flawed Single-Pillar Approach -->
+                <rect x="20" y="20" width="350" height="180" rx="12" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+                <text x="195" y="48" text-anchor="middle" font-weight="bold" font-size="14" fill="#9f1239">FLAWED: CLOCK SPEED ALONE (6+ GHz)</text>
+                <text x="195" y="75" text-anchor="middle" font-size="11.5" fill="#881337">&bull; Hits the "Power &amp; Thermal Wall" (Power &prop; f &times; V&sup2;)</text>
+                <text x="195" y="98" text-anchor="middle" font-size="11.5" fill="#881337">&bull; Causes thermal throttling &amp; instability</text>
+                <text x="195" y="121" text-anchor="middle" font-size="11.5" fill="#881337">&bull; Suffers "Memory Wall": Fast CPU sits idle</text>
+                <text x="195" y="140" text-anchor="middle" font-size="11.5" fill="#881337">  waiting hundreds of cycles for slow RAM</text>
+                <rect x="45" y="156" width="300" height="28" rx="6" fill="#be123c"/>
+                <text x="195" y="175" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">Result: Diminishing Returns &amp; Severe Bottlenecks</text>
+
+                <!-- Right: Balanced 4 Factors -->
+                <rect x="400" y="20" width="440" height="180" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+                <text x="620" y="48" text-anchor="middle" font-weight="bold" font-size="14" fill="#166534">HOLISTIC PERFORMANCE ARCHITECTURE</text>
+
+                <rect x="420" y="65" width="190" height="52" rx="6" fill="#ffffff" stroke="#86efac"/>
+                <text x="515" y="86" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#15803d">1. Larger Cache Size</text>
+                <text x="515" y="104" text-anchor="middle" font-size="10.5" fill="#334155">Eliminates RAM wait-states</text>
+
+                <rect x="630" y="65" width="190" height="52" rx="6" fill="#ffffff" stroke="#86efac"/>
+                <text x="725" y="86" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#15803d">2. 64-Bit Word Length</text>
+                <text x="725" y="104" text-anchor="middle" font-size="10.5" fill="#334155">2&times; data width &amp; 16 EB RAM</text>
+
+                <rect x="420" y="130" width="190" height="52" rx="6" fill="#ffffff" stroke="#86efac"/>
+                <text x="515" y="151" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#15803d">3. Multi-Core Parallelism</text>
+                <text x="515" y="169" text-anchor="middle" font-size="10.5" fill="#334155">True simultaneous execution</text>
+
+                <rect x="630" y="130" width="190" height="52" rx="6" fill="#ffffff" stroke="#86efac"/>
+                <text x="725" y="151" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#15803d">4. Adequate RAM Capacity</text>
+                <text x="725" y="169" text-anchor="middle" font-size="10.5" fill="#334155">Prevents slow disk thrashing</text>
+            </svg>
+        </div>
+
+        <p><strong>Critical Assessment:</strong> The statement is <strong>technically flawed and outdated</strong>. While clock speed (measured in GHz) determines how many elementary clock ticks occur per second, real-world throughput depends on <em>Instructions Per Cycle (IPC)</em>, memory latency, and parallelism. Raising clock frequency alone hits physical heat dissipation limits (the <em>Power Wall</em>) and leaves the processor stalled waiting for data (the <em>Von Neumann Bottleneck</em>). Four architectural factors play an equal or greater role:</p>
+
+        <div class="grid-2" style="margin-top: 1rem;">
+            <div class="mini-card">
+                <span class="badge-pill bg-blue">Factor 1</span>
+                <h4>Cache Memory Size (L1 / L2 / L3)</h4>
+                <p>Main DRAM is hundreds of clock cycles slower than the CPU core. A larger on-die cache increases the <em>cache hit rate</em>, keeping active instructions and loop variables immediately available inside SRAM. Without sufficient cache, a 5.5 GHz CPU spends most of its cycles stalled in idle wait-states.</p>
+            </div>
+            <div class="mini-card">
+                <span class="badge-pill bg-teal">Factor 2</span>
+                <h4>Word Length (32-bit vs. 64-bit)</h4>
+                <p>Word length defines the number of bits the ALU, internal buses, and registers process in a single operation. A <strong>64-bit</strong> processor processes twice as much data per clock cycle as a 32-bit processor for large integers/floating-point math and directly addresses beyond 4 GB of RAM.</p>
+            </div>
+            <div class="mini-card">
+                <span class="badge-pill bg-amber">Factor 3</span>
+                <h4>Number of Cores (Multi-Core Architecture)</h4>
+                <p>Modern operating systems, compilers, browsers, and databases run dozens of threads concurrently. Adding multiple independent execution cores (e.g., 6 or 8 cores at 3.8 GHz) multiplies parallel throughput while consuming far less power and generating less heat than pushing a single core to 6+ GHz.</p>
+            </div>
+            <div class="mini-card">
+                <span class="badge-pill bg-purple">Factor 4</span>
+                <h4>Main Memory (RAM) Capacity</h4>
+                <p>If RAM capacity is too small for active datasets, the OS must constantly swap memory pages to secondary storage (<em>virtual memory thrashing</em>). Because storage is thousands of times slower than RAM, insufficient RAM cripples system responsiveness regardless of how fast the CPU clock ticks.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUESTION 8 -->
+    <section id="q8" class="q-card">
+        <div class="q-header">
+            <span class="q-num">Question 8: Balanced Computer Lab Design for 60 College Students</span>
+            <span class="bloom-tag">Creating (Synthesis) • Design &amp; Justify</span>
+        </div>
+        <div class="q-prompt">
+            Design a balanced processor, memory and storage configuration for a computer lab of a college serving 60 students. Propose a coherent specification for the CPU, main memory (RAM/cache), primary storage and a backup/mass storage solution, justifying how the choices work together within a limited budget.
+        </div>
+
+        <div class="infographic-panel">
+            <div class="infographic-title">Infographic 8: 60-Seat College Lab Architecture &amp; Budget Allocation Blueprint</div>
+            <svg viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg">
+                <!-- Left: 60 Client Nodes -->
+                <rect x="20" y="25" width="380" height="200" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/>
+                <rect x="20" y="25" width="380" height="36" rx="10" fill="#1d4ed8"/>
+                <text x="210" y="48" text-anchor="middle" font-weight="bold" font-size="13.5" fill="#ffffff">60 STUDENT WORKSTATIONS (CLIENT TIER)</text>
+                
+                <text x="40" y="85" font-size="12" font-weight="bold" fill="#1e3a8a">&bull; CPU: 6-Core / 12-Thread (e.g., Core i5-12400 / Ryzen 5 5600)</text>
+                <text x="40" y="110" font-size="12" font-weight="bold" fill="#0f766e">&bull; Cache &amp; RAM: 18–32 MB L3 Cache + 16 GB DDR4 (Dual-Ch)</text>
+                <text x="40" y="135" font-size="12" font-weight="bold" fill="#b45309">&bull; Local Primary Storage: 512 GB NVMe PCIe Gen4 SSD</text>
+                <text x="40" y="160" font-size="12" font-weight="bold" fill="#475569">&bull; Network: Gigabit Ethernet (1 Gbps LAN Switch)</text>
+                
+                <rect x="40" y="178" width="340" height="32" rx="6" fill="#dbeafe"/>
+                <text x="210" y="198" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e40af">Zero local HDDs &rarr; Fast OS boot (&lt;10s) &amp; low power draw</text>
+
+                <!-- Network Link -->
+                <line x1="405" y1="125" x2="465" y2="125" stroke="#0f172a" stroke-width="3"/>
+                <polygon points="468,125 459,120 459,130" fill="#0f172a"/>
+                <polygon points="402,125 411,120 411,130" fill="#0f172a"/>
+                <text x="435" y="112" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">1 Gbps LAN</text>
+
+                <!-- Right: Central Lab Server & Backup -->
+                <rect x="470" y="25" width="370" height="200" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.5"/>
+                <rect x="470" y="25" width="370" height="36" rx="10" fill="#0f766e"/>
+                <text x="655" y="48" text-anchor="middle" font-weight="bold" font-size="13.5" fill="#ffffff">CENTRAL LAB SERVER &amp; BACKUP TIER</text>
+
+                <text x="490" y="85" font-size="12" font-weight="bold" fill="#115e59">&bull; Mass Storage (NAS): 4-Bay RAID-5 (4 &times; 4 TB = 12 TB Usable)</text>
+                <text x="490" y="110" font-size="12" font-weight="bold" fill="#1e3a8a">&bull; Role: Centralized Student Home Folders &amp; ISO Repo</text>
+                <text x="490" y="135" font-size="12" font-weight="bold" fill="#b45309">&bull; Offline Backup: External LTO-8 Tape Drive / Rugged HDD</text>
+                <text x="490" y="160" font-size="12" font-weight="bold" fill="#475569">&bull; Schedule: Nightly Incremental + Weekly Full Snapshot</text>
+
+                <rect x="490" y="178" width="330" height="32" rx="6" fill="#ccfbf1"/>
+                <text x="655" y="198" text-anchor="middle" font-size="11" font-weight="bold" fill="#115e59">Centralizes capacity &rarr; Saves buying large drives for 60 PCs</text>
+            </svg>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 22%;">Subsystem</th>
+                    <th style="width: 34%;">Proposed Coherent Specification</th>
+                    <th style="width: 44%;">Architectural &amp; Budget Justification</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. Processor (CPU)</strong><br><small>(60 Lab PCs)</small></td>
+                    <td><strong>Mid-Range 6-Core / 12-Thread 64-bit CPU</strong><br>(e.g., Intel Core i5-12400 or AMD Ryzen 5 5600, 2.5–4.4 GHz, integrated graphics)</td>
+                    <td>Avoids the steep price premium of flagship i7/i9 chips while providing 6 physical cores—more than enough to compile C++/Java/Python code, run local Linux VMs, and browse simultaneously. Integrated graphics eliminates discrete GPU costs.</td>
+                </tr>
+                <tr>
+                    <td><strong>2. Main Memory (Cache &amp; RAM)</strong></td>
+                    <td><strong>18 MB – 32 MB L3 Smart Cache</strong> + <strong>16 GB DDR4-3200 MHz RAM</strong> (2 &times; 8 GB Dual-Channel)</td>
+                    <td>16 GB is the cost-efficiency sweet spot: 8 GB bottlenecks modern IDEs and virtual machines, whereas 32 GB doubles RAM expenditure unnecessarily. Dual-channel configuration doubles memory bandwidth for the CPU and integrated graphics.</td>
+                </tr>
+                <tr>
+                    <td><strong>3. Primary Local Storage</strong></td>
+                    <td><strong>512 GB M.2 NVMe PCIe Gen4 SSD</strong> per workstation</td>
+                    <td>NVMe SSDs deliver ~3,500 MB/s read speeds, cutting lab boot times and compiler I/O delays by 5&times; compared to mechanical HDDs. Keeping local capacity at 512 GB holds per-PC cost low while easily housing Windows/Ubuntu dual-boot OS and lab software.</td>
+                </tr>
+                <tr>
+                    <td><strong>4. Mass Storage &amp; Backup Solution</strong></td>
+                    <td><strong>Central 4-Bay NAS Server (RAID-5: 4 &times; 4 TB Enterprise HDDs = 12 TB usable)</strong> + <strong>Weekly LTO-8 Tape / Off-site Rotation</strong></td>
+                    <td>Instead of buying expensive 2 TB drives for all 60 machines, students save projects to mapped network folders on the central RAID-5 NAS (~200 GB quota/student + fault tolerance against 1 disk failure). Automated weekly backups to LTO tape secure exam submissions against accidental deletion or malware within a strict college budget.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <footer>
+        Prepared by <strong>Yuvraj</strong> (Roll No: <strong>1826099</strong>) &bull; Course: <strong>BPT-109 (Assignment-2)</strong>
+    </footer>
+
+</div>
+
+</body>
+</html>
